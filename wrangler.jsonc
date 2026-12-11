@@ -7,6 +7,10 @@
   "compatibility_date": "2026-11-22",
   // Branch previews (Workers Builds runs `wrangler preview` on non-main branches; workers.dev previews are noindex)
   "previews": {},
+  // Every deploy runs the AsrNaam quality check first. If any English name page
+  // repeats its meaning, has no source, uses banned stock phrases or is mostly
+  // shared text, the check fails and wrangler stops before publishing.
+  "build": { "command": "node tools/quality-check.mjs" },
   "assets": {
     "directory": "./",
     "html_handling": "auto-trailing-slash",
